@@ -9,20 +9,41 @@ class Solution:
     def getIntersectionNode(
         self, headA: ListNode, headB: ListNode
     ) -> Optional[ListNode]:
+        # 双指针解法
+        pointer_a = headA
+        pointer_b = headB
 
-        if headA is None or headB is None:
-            return None
+        while pointer_a != pointer_b:
+            # 条件表达式
+            pointer_a = pointer_a.next if pointer_a else headB
+            pointer_b = pointer_b.next if pointer_b else headA
 
-        A = set()
-        node = headA
-        while node:
-            A.add(node)
-            node = node.next
+            # 等价写法
+            # if not pointer_a:
+            #     pointer_a = headB
+            # else:
+            #     pointer_a = pointer_a.next
+            # if not pointer_b:
+            #     pointer_b = headA
+            # else:
+            #     pointer_b = pointer_b.next
 
-        node = headB
-        while node:
-            if node in A:
-                return node
-            node = node.next
+        return pointer_a
 
-        return None
+        # 直观解法（集合）
+        # if headA is None or headB is None:
+        #     return None
+
+        # A = set()
+        # node = headA
+        # while node:
+        #     A.add(node)
+        #     node = node.next
+
+        # node = headB
+        # while node:
+        #     if node in A:
+        #         return node
+        #     node = node.next
+
+        # return None
