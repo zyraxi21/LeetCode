@@ -8,7 +8,7 @@ class ListNode:
 class Solution:
     def getIntersectionNode(
         self, headA: ListNode, headB: ListNode
-    ) -> Optional[ListNode]:
+    ) -> ListNode | None:
         # 双指针解法
         pointer_a = headA
         pointer_b = headB

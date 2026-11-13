@@ -16,24 +16,26 @@ class Solution:
                 node.next = previous
                 previous = node
                 node = next_temp
-            
-            return previous # 返回反转后的头节点
-        
+
+            return previous  # 返回反转后的头节点
+
         fast = slow = head
-        while fast and fast.next: # 双指针法快速找链表中间点
+        while fast and fast.next:  # 双指针法快速找链表中间点
             fast = fast.next.next
             slow = slow.next
 
-        if fast: # 长度为奇数的链表当前 slow 指针停在正中间，需要往后走一步才能作为后半部分链表的头节点
+        # 长度为奇数的链表当前 slow 指针停在正中间，需要往后走一步才能作为后半部分链表的头节点
+        if fast:
             slow = slow.next
-        
+
         # 反转后半部分链表
-        latter_head = reverse(slow) 
+        latter_head = reverse(slow)
 
         former = head
         latter = latter_head
         result = True
-        while latter: # 前半部分链表的尾节点还指向后半部分链表反转前的头节点，所以看 latter
+        # 前半部分链表的尾节点还指向后半部分链表反转前的头节点，所以看 latter
+        while latter:
             if former.val != latter.val:
                 result = False
                 break
