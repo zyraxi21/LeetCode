@@ -1,4 +1,4 @@
-from no_234_回文链表 import Solution
+from no_21_合并两个有序链表 import Solution
 
 # Definition for singly-linked list.
 class ListNode:
@@ -32,9 +32,11 @@ if __name__ == "__main__":
     sol = Solution()
     
     # 构造测试用例
-    input_arr = [1, 2]
-    head = create_linked_list(input_arr)
+    list1 = [1, 2, 4]
+    list2 = [1, 3, 4]
+    head1 = create_linked_list(list1)
+    head2 = create_linked_list(list2)
     
     
     # 调用你的代码
-    print(sol.isPalindrome(head))
+    print(sol.mergeTwoLists(head1, head2))
