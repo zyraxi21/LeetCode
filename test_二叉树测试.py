@@ -1,12 +1,4 @@
-from no_94_二叉树的中序遍历 import Solution
-
-
-# Definition for a binary tree node.
-class TreeNode:
-    def __init__(self, val=0, left=None, right=None):
-        self.val = val
-        self.left = left
-        self.right = right
+from no_104_二叉树的最大深度 import Solution, TreeNode
 
 
 # 辅助函数：通过列表构造二叉树（LeetCode 的层序遍历格式）
@@ -65,9 +57,14 @@ if __name__ == "__main__":
     #  1   3 5   7
     root4 = build_tree([4, 2, 6, 1, 3, 5, 7])
 
-    # 自动校验对错
-    assert sol.inorderTraversal(root1) == []
-    assert sol.inorderTraversal(root2) == [1]
-    assert sol.inorderTraversal(root3) == [1, 3, 2]
-    assert sol.inorderTraversal(root4) == [1, 2, 3, 4, 5, 6, 7]
+    root5 = build_tree([3, 9, 20, None, None, 15, 7])
 
+    root6 = build_tree([1, None, 2])
+
+    # 自动校验对错
+    assert sol.maxDepth(root1) == 0
+    assert sol.maxDepth(root2) == 1
+    assert sol.maxDepth(root3) == 3
+    assert sol.maxDepth(root4) == 3
+    assert sol.maxDepth(root5) == 3
+    assert sol.maxDepth(root6) == 2
