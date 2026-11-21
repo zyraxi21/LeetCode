@@ -7,7 +7,9 @@
 
 int *findAnagrams(char *s, char *p, int *returnSize)
 {
-    int *result = (int *)malloc(sizeof(int) * (strlen(s) + 1));
+    // 用变量保存字符串长度，避免反复调用函数
+    int ns = strlen(s), np = strlen(p);
+    int *result = (int *)malloc(sizeof(int) * (ns + 1));
     *returnSize = 0;
 
     int p_set[26] = {0};
@@ -15,11 +17,11 @@ int *findAnagrams(char *s, char *p, int *returnSize)
     int matches = 0;
 
     // p 比 s 还长直接返回空
-    if (strlen(p) > strlen(s))
+    if (np > ns)
         return result;
 
     // 先把 p 中字母出现的次数存起来
-    for (int i = 0; i < strlen(p); i++)
+    for (int i = 0; i < np; i++)
         p_set[p[i] - 'a']++;
 
     for (int i = 0; i < 26; i++)
@@ -28,20 +30,20 @@ int *findAnagrams(char *s, char *p, int *returnSize)
             matches++;
     }
 
-    for (int j = 0; j < strlen(s); j++)
+    for (int j = 0; j < ns; j++)
     {
         // j 就是窗口右边界
         window[s[j] - 'a']++;
         if (window[s[j] - 'a'] == p_set[s[j] - 'a'])
             matches++;
-        if (j >= strlen(p))
+        if (j >= np)
         {
-            if (window[s[j - strlen(p)] - 'a']-- == p_set[s[j - strlen(p)] - 'a'])
+            if (window[s[j - np] - 'a']-- == p_set[s[j - np] - 'a'])
                 matches--;
         }
         if (matches == 26)
         {
-            result[*returnSize] = j - strlen(p) + 1;
+            result[*returnSize] = j - np + 1;
             (*returnSize)++;
         }
     }
