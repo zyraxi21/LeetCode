@@ -1,6 +1,12 @@
+/*
+ * @lc app=leetcode.cn id=49 lang=c
+ *
+ * [49] 字母异位词分组
+ */
+
+// @lc code=start
 #include <string.h>
 #include <stdlib.h>
-#include <stdbool.h>
 /**
  * Return an array of arrays of size *returnSize.
  * The sizes of the arrays are returned as *returnColumnSizes array.
@@ -13,22 +19,28 @@ typedef struct
     char *sorted;
 } Pair;
 
+int pairCmp(const void *pair1, const void *pair2)
+{
+    return strcmp(((const Pair *)pair1)->sorted, ((const Pair *)pair2)->sorted);
+}
+
 char ***groupAnagrams(char **strs, int strsSize, int *returnSize, int **returnColumnSizes)
 {
-    Pair pair[strsSize];
+    Pair *pair = (Pair *)malloc(sizeof(Pair) * strsSize);
     for (int i = 0; i < strsSize; i++) // 单词循环
     {
-        char *sorted = (char *)malloc(sizeof(char) * strlen(strs[i]) + 1);
+        int stringLength = strlen(strs[i]);
+        char *sorted = (char *)malloc(sizeof(char) * (stringLength + 1));
         pair[i].unsorted = strs[i];
         strcpy(sorted, strs[i]);
 
         // 对当前单词进行排序
-        for (int j = 0; j < strlen(sorted); j++) // 选择排序，字母循环
+        for (int j = 0; j < stringLength; j++) // 选择排序，字母循环
         {
             int min = j;
-            for (int k = j; k < strlen(sorted); k++) // 字母循环
+            for (int k = j + 1; k < stringLength; k++) // 字母循环
             {
-                if (sorted[k] != '\0' && sorted[k] < sorted[min])
+                if (sorted[k] < sorted[min])
                 {
                     min = k;
                 }
@@ -37,33 +49,16 @@ char ***groupAnagrams(char **strs, int strsSize, int *returnSize, int **returnCo
             sorted[j] = sorted[min];
             sorted[min] = temp;
         }
-        sorted[strlen(sorted)] = '\0';
         pair[i].sorted = sorted;
     }
 
     // 结构体排序
-    for (int i = 0; i < strsSize; i++)
-    {
-        int min = i;
-        for (int j = i + 1; j < strsSize; j++)
-        {
-            if (strcmp(pair[j].sorted, pair[min].sorted) < 0)
-            {
-                min = j;
-            }
-        }
-        Pair pairTemp = pair[i];
-        pair[i] = pair[min];
-        pair[min] = pairTemp;
-    }
+    qsort(pair, strsSize, sizeof(Pair), pairCmp);
 
     int serial = 0; // 第几个组
-    // int serialInColumn = 0; // 一个 Column 里的第几个单词
 
     int left = 0;
     int right = 0;
-
-    // char *temp = pair[0].sorted;
 
     char ***result = (char ***)malloc(sizeof(char **) * strsSize);
     *returnColumnSizes = (int *)malloc(sizeof(int) * strsSize);
@@ -72,7 +67,7 @@ char ***groupAnagrams(char **strs, int strsSize, int *returnSize, int **returnCo
     {
         right = left + 1; // right 取 left 和取 left + 1 没区别
 
-        // 内层循环：right 没超过总单词数或者对应的单词和 left 对应的单词相同就继续
+        // 内层循环：right 没超过总单词数且对应的单词和 left 对应的单词相同就继续
         while (right < strsSize && strcmp(pair[right].sorted, pair[left].sorted) == 0)
         {
             right++;
@@ -91,21 +86,6 @@ char ***groupAnagrams(char **strs, int strsSize, int *returnSize, int **returnCo
         left = right;
     }
 
-    // for (int i = 0; i < strsSize; i++)
-    // {
-    //     right = i;
-    //     char *resultString;
-    //     if (strcmp(pair[i].sorted, temp) != 0)
-    //     {
-    //         returnColumnSizes[serial++] = i - left; // 第 serial 组有 i - left 个单词
-    //         left = i;
-    //         temp = pair[i].sorted;
-    //         serialInColumn = 0;
-    //     }
-    //     resultString = pair[i].unsorted;
-    //     result[serial][serialInColumn] = resultString;
-    //     serialInColumn++;
-    // }
     *returnSize = serial; // 向判题系统传入组数
 
     for (int i = 0; i < strsSize; i++)
@@ -113,5 +93,8 @@ char ***groupAnagrams(char **strs, int strsSize, int *returnSize, int **returnCo
         free(pair[i].sorted);
     }
 
+    free(pair);
+
     return result;
 }
+// @lc code=end
