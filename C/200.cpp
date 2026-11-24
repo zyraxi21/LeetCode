@@ -15,23 +15,23 @@ public:
         int result = 0;
         int m = (int)grid.size();
         int n = (int)grid[0].size();
-        vector<vector<int>> st(m, vector<int>(n, 0)); // 存一下哪些位置属于岛屿
         int dx[4] = {-1, 1, 0, 0};
         int dy[4] = {0, 0, -1, 1};
+        queue<pair<int, int>> q; // 创建列表，存待探索的坐标
         for (int i = 0; i < m; i++)
         {
             for (int j = 0; j < n; j++)
             {
-                if (grid[i][j] == '0' || st[i][j] == 1)
+                if (grid[i][j] == '0')
                 {
                     continue;
                 }
 
                 result++; // 找到一座新的岛屿了
+
                 // 广度优先搜索
-                queue<pair<int, int>> q; // 创建列表，存待探索的坐标
                 q.push({i, j});
-                st[i][j] = 1;
+                grid[i][j] = '0';
                 while (!q.empty())
                 {
                     auto [f, s] = q.front();
@@ -41,10 +41,10 @@ public:
                     {
                         int xn = f + dx[k];
                         int yn = s + dy[k];
-                        if (xn >= 0 && xn < m && yn >= 0 && yn < n && st[xn][yn] == 0 && grid[xn][yn] == '1')
+                        if (xn >= 0 && xn < m && yn >= 0 && yn < n && grid[xn][yn] == '1')
                         {
                             q.push({xn, yn});
-                            st[xn][yn] = 1;
+                            grid[xn][yn] = '0';
                         }
                     }
                 }
